@@ -1,3 +1,6 @@
 # Short links. Netlify handles these before the Next.js site.
 # 302 = temporary, so browsers do not cache the target and the survey can be swapped.
 /umfrage  https://tally.so/r/6DKL7A  302
+
+# Shared training plans from the app: one static page for every code.
+/plan/*  /plan-share.html  200

@@ -1,0 +1,149 @@
+<!doctype html>
+<!--
+  Shared training plan: https://ept-performance.de/plan/<CODE>
+  (public/_redirects rewrites /plan/* to this file).
+  With the app installed and universal links active, iOS opens the app
+  directly and this page is not shown. Everyone else sees the plan here and
+  can open or download EPT.
+-->
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trainingsplan · EPT</title>
+<meta name="description" content="Ein Trainingsplan aus EPT, der einfachen Tracking App fürs Gym.">
+<meta property="og:title" content="Trainingsplan aus EPT">
+<meta property="og:description" content="Schau dir den Plan an und trainiere ihn direkt in EPT.">
+<meta property="og:image" content="https://ept-performance.de/og.png">
+<link rel="icon" href="/brand/app-icon.png">
+<style>
+  @font-face { font-family: Archivo; src: url('/fonts/Archivo-var.woff') format('woff'); font-display: swap; }
+  :root { --bg: #EDE8E3; --ink: #1A1A1A; --muted: #5F5B57; --card: #FFFFFF; --gold: #D4AF37; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: Archivo, "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+  main { max-width: 520px; margin: 0 auto; padding: 28px 20px 48px; }
+  header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 28px; }
+  header img.wordmark { height: 26px; }
+  .kicker { font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+  h1 { font-size: 34px; line-height: 1.1; margin: 0 0 8px; }
+  .summary { font-size: 16px; color: var(--muted); margin: 0 0 24px; }
+  .day { background: var(--card); border-radius: 18px; padding: 18px 18px 8px; margin-bottom: 14px; }
+  .day h2 { font-size: 19px; margin: 0 0 10px; }
+  .ex { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid #EEE9E4; font-size: 15px; }
+  .ex:first-of-type { border-top: 0; }
+  .ex .name { font-weight: 500; }
+  .ex .meta { color: var(--muted); white-space: nowrap; }
+  .cta { position: sticky; bottom: 0; padding: 16px 0 calc(16px + env(safe-area-inset-bottom)); background: linear-gradient(to top, var(--bg) 75%, rgba(237,232,227,0)); }
+  .btn { display: block; text-align: center; text-decoration: none; padding: 17px; border-radius: 14px; font-weight: 600; font-size: 17px; }
+  .btn.primary { background: var(--ink); color: var(--bg); }
+  .btn.secondary { color: var(--ink); margin-top: 6px; font-weight: 500; font-size: 15px; }
+  .note { font-size: 14px; color: var(--muted); text-align: center; margin: 10px 0 0; }
+  .state { text-align: center; padding: 80px 0; color: var(--muted); font-size: 16px; }
+  .state h1 { color: var(--ink); font-size: 26px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <a href="/"><img class="wordmark" src="/brand/ept-wordmark.png" alt="EPT"></a>
+  </header>
+  <div id="content"><div class="state">Plan wird geladen …</div></div>
+</main>
+<script>
+(function () {
+  var SUPABASE_URL = 'https://zcfubyiaroxzxdeyhwgl.supabase.co';
+  // Public anon key (the same one ships inside the app). The function only
+  // returns plan, day and exercise names of a shared plan.
+  var ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpjZnVieWlhcm94enhkZXlod2dsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODU4NDM2NzksImV4cCI6MjEwMTQxOTY3OX0.LHMkMZKFgHBAUA4mjAjaNg6TyHA96Cic2WFYGUOPswo';
+  var content = document.getElementById('content');
+  var match = location.pathname.match(/([A-Za-z0-9]{8})\/?$/);
+  var code = match ? match[1].toUpperCase() : '';
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  function showState(title, body) {
+    content.innerHTML = '';
+    var s = el('div', 'state');
+    s.appendChild(el('h1', null, title));
+    s.appendChild(el('p', null, body));
+    var home = el('a', 'btn secondary', 'Zu EPT');
+    home.href = '/';
+    s.appendChild(home);
+    content.appendChild(s);
+  }
+
+  function reps(ex) {
+    if (ex.rep_min && ex.rep_max && ex.rep_min !== ex.rep_max) return ex.rep_min + ' bis ' + ex.rep_max + ' Wdh';
+    if (ex.rep_min) return ex.rep_min + ' Wdh';
+    return '';
+  }
+
+  function render(plan) {
+    document.title = plan.name + ' · EPT';
+    content.innerHTML = '';
+    content.appendChild(el('p', 'kicker', 'Geteilter Trainingsplan'));
+    content.appendChild(el('h1', null, plan.name));
+    var days = plan.days || [];
+    var summary = days.length + (days.length === 1 ? ' Trainingstag' : ' Trainingstage');
+    if (plan.frequency_per_week) summary += ', ' + plan.frequency_per_week + 'x pro Woche';
+    content.appendChild(el('p', 'summary', summary));
+
+    days.forEach(function (day) {
+      var card = el('section', 'day');
+      card.appendChild(el('h2', null, day.name));
+      (day.exercises || []).forEach(function (ex) {
+        var row = el('div', 'ex');
+        row.appendChild(el('span', 'name', ex.name_de || ex.name_en));
+        var meta = ex.target_sets + (ex.target_sets === 1 ? ' Satz' : ' Sätze');
+        var r = reps(ex);
+        if (r) meta += ' · ' + r;
+        row.appendChild(el('span', 'meta', meta));
+        card.appendChild(row);
+      });
+      content.appendChild(card);
+    });
+
+    var cta = el('div', 'cta');
+    var open = el('a', 'btn primary', 'In EPT übernehmen');
+    open.href = 'ept://plan-import?code=' + encodeURIComponent(code);
+    cta.appendChild(open);
+    var get = el('a', 'btn secondary', 'Noch kein EPT? Hier entdecken');
+    get.href = '/';
+    cta.appendChild(get);
+    content.appendChild(cta);
+  }
+
+  if (!code) {
+    showState('Plan nicht gefunden', 'Der Link ist unvollständig.');
+    return;
+  }
+
+  fetch(SUPABASE_URL + '/rest/v1/rpc/get_shared_plan_public', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      apikey: ANON_KEY,
+      Authorization: 'Bearer ' + ANON_KEY
+    },
+    body: JSON.stringify({ p_code: code })
+  })
+    .then(function (res) { return res.ok ? res.json() : null; })
+    .then(function (plan) {
+      if (!plan) {
+        showState('Plan nicht gefunden', 'Der Link ist ungültig oder der Plan wurde gelöscht.');
+        return;
+      }
+      render(plan);
+    })
+    .catch(function () {
+      showState('Keine Verbindung', 'Der Plan konnte gerade nicht geladen werden. Bitte versuch es gleich noch einmal.');
+    });
+})();
+</script>
+</body>
+</html>
