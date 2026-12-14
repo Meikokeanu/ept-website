@@ -108,13 +108,17 @@
       content.appendChild(card);
     });
 
+    // People with EPT normally never see this page: the link opens the app
+    // directly (universal link). So the main action is getting EPT; opening
+    // the app by its scheme is the second option, it only works when EPT
+    // is installed (otherwise Safari shows an error).
     var cta = el('div', 'cta');
-    var open = el('a', 'btn primary', 'In EPT übernehmen');
-    open.href = 'ept://plan-import?code=' + encodeURIComponent(code);
-    cta.appendChild(open);
-    var get = el('a', 'btn secondary', 'Noch kein EPT? Hier entdecken');
+    var get = el('a', 'btn primary', 'EPT entdecken');
     get.href = '/';
     cta.appendChild(get);
+    var open = el('a', 'btn secondary', 'EPT schon installiert? Plan übernehmen');
+    open.href = 'ept://plan-import?code=' + encodeURIComponent(code);
+    cta.appendChild(open);
     content.appendChild(cta);
   }
 
