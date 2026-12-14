@@ -1,0 +1,3 @@
+# Apple reads this file to allow https://ept-performance.de/plan/... to open the app.
+/.well-known/apple-app-site-association
+  Content-Type: application/json

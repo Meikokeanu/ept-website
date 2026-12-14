@@ -1,0 +1,12 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["ZKK7454X7K.com.eptapp.ept", "ZKK7454X7K.com.eptapp.ept.dev"],
+        "components": [
+          { "/": "/plan/*", "comment": "Shared training plans open in the app" }
+        ]
+      }
+    ]
+  }
+}
