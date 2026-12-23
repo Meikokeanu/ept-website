@@ -1,8 +1,32 @@
 import legal from "@/content/legal.de";
+import websitePrivacy from "@/content/website-privacy.de";
+import { fillContact } from "@/content/contact";
 
 type DocKey = "privacy" | "terms" | "imprint";
 
 type Section = { id: string; title: string; body: string; sub: boolean };
+
+// Sections about the TestFlight test phase. The App Store build of the app
+// hides them, set this to false when EPT is live in the App Store.
+const SHOW_TEST_PHASE = true;
+const TEST_PHASE_SECTIONS: Record<DocKey, string[]> = {
+  privacy: ["8_1"],
+  terms: ["1_1"],
+  imprint: [],
+};
+
+const URL_PATTERN = /(https:\/\/[^\s]+[^\s.,;:)])/g;
+
+function withLinks(line: string) {
+  return line.split(URL_PATTERN).map(function (part, i) {
+    if (i % 2 === 0) return part;
+    return (
+      <a key={i} href={part} target="_blank" rel="noopener noreferrer" style={{ overflowWrap: "anywhere", textDecoration: "underline" }}>
+        {part}
+      </a>
+    );
+  });
+}
 
 // Same texts and order as the app (i18n/legal.de.ts in the app repo, copied 1:1).
 function sectionsOf(doc: Record<string, string>): Section[] {
@@ -14,7 +38,7 @@ function sectionsOf(doc: Record<string, string>): Section[] {
     out.push({
       id: id,
       title: doc[key],
-      body: doc["section" + id + "Body"] || "",
+      body: fillContact(doc["section" + id + "Body"] || ""),
       sub: id.indexOf("_") !== -1,
     });
   });
@@ -34,7 +58,7 @@ function Body({ text }: { text: string }) {
               return (
                 <span key={j}>
                   {j > 0 ? <br /> : null}
-                  {line}
+                  {withLinks(line)}
                 </span>
               );
             })}
@@ -47,7 +71,13 @@ function Body({ text }: { text: string }) {
 
 export default function LegalDocument({ doc }: { doc: DocKey }) {
   const data = legal[doc] as Record<string, string>;
-  const sections = sectionsOf(data);
+  let sections = sectionsOf(data);
+  if (doc === "privacy") sections = sections.concat(sectionsOf(websitePrivacy));
+  if (!SHOW_TEST_PHASE) {
+    sections = sections.filter(function (section) {
+      return TEST_PHASE_SECTIONS[doc].indexOf(section.id) === -1;
+    });
+  }
   return (
     <>
       {data.updated ? <p className="legal__updated">{data.updated}</p> : null}
