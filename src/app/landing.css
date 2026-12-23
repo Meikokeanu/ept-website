@@ -2147,6 +2147,14 @@
   color: var(--mute-d);
 }
 
+.closing__note {
+  margin-top: 22px;
+  max-width: 34em;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--mute-d);
+}
+
 /* Footer */
 
 .footer {

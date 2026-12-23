@@ -16,6 +16,10 @@ export default function Closing() {
           EPT kommt bald in den App Store. Bis dahin wird trainiert.
         </p>
         <StoreButton variant="light" />
+        <p className="closing__note">
+          EPT ist kostenlos nutzbar. Einige der gezeigten Funktionen und Designs
+          gehören zum kostenpflichtigen Abo EPT Pro.
+        </p>
       </div>
     </section>
   );

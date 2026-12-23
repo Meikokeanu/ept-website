@@ -23,7 +23,7 @@ function Icon({ children }: { children: ReactNode }) {
 const ITEMS = [
   {
     title: "Über 100 Übungen",
-    text: "Jede mit eigener Abbildung. Fehlt dir eine, legst du sie selbst an.",
+    text: "Viele mit eigener Abbildung. Fehlt dir eine, legst du sie selbst an.",
     icon: (
       <Icon>
         <path d="M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5M6.5 12h11" />
@@ -89,8 +89,8 @@ const ITEMS = [
     ),
   },
   {
-    title: "Deine Daten bleiben bei dir",
-    text: "Gespeichert in der EU. Nie verkauft und nie für Werbung genutzt.",
+    title: "Deine Daten gehören dir",
+    text: "Unsere Datenbank läuft in Frankfurt. Deine Daten werden nie verkauft und nie für Werbung genutzt.",
     icon: (
       <Icon>
         <path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z" />

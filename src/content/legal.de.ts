@@ -9,7 +9,7 @@ export default {
       'Meiko Keanu Gabriel Klingele und Jonas Brunke\n{{ADDRESS}}\nE-Mail: ept.dev@outlook.de\n\nWir entwickeln und betreiben EPT gemeinsam und sind gemeinsam Verantwortliche nach Art. 26 DSGVO. Wir haben vereinbart, wer welche Pflichten übernimmt: Anfragen zu deinen Rechten beantworten wir über die oben genannte E-Mail Adresse, zentrale Anlaufstelle ist Meiko Keanu Gabriel Klingele. Du kannst deine Rechte trotzdem gegenüber jedem von uns beiden geltend machen.',
     section2Title: '2. Überblick',
     section2Body:
-      'Diese Datenschutzerklärung informiert dich darüber, welche personenbezogenen Daten wir in der App "EPT - Outperform yourself" (nachfolgend "EPT" oder "die App") erheben, wie wir sie verarbeiten und welche Rechte dir zustehen. Wir verkaufen deine Daten nicht und nutzen sie nicht für Werbung.',
+      'Diese Datenschutzerklärung informiert dich darüber, welche personenbezogenen Daten wir in der App "EPT - Outperform Yourself" (nachfolgend "EPT" oder "die App") erheben, wie wir sie verarbeiten und welche Rechte dir zustehen. Wir verkaufen deine Daten nicht und nutzen sie nicht für Werbung.',
     section3Title: '3. Mindestalter',
     section3Body:
       'Die Nutzung von EPT setzt ein Mindestalter von 16 Jahren voraus.',
@@ -97,7 +97,7 @@ export default {
     updated: 'Stand: Januar 2027',
     section1Title: '1. Geltungsbereich',
     section1Body:
-      'Diese Nutzungsbedingungen gelten für die Nutzung der App "EPT - Outperform yourself" (nachfolgend "EPT" oder "die App"), bereitgestellt von:\n\nMeiko Keanu Gabriel Klingele\n{{ADDRESS}}\nE-Mail: ept.dev@outlook.de\n\nEPT wird von Meiko Keanu Gabriel Klingele und Jonas Brunke gemeinsam entwickelt.\n\nMit der Registrierung und Nutzung der App akzeptierst du diese Nutzungsbedingungen. Ergänzend gilt die Standard Lizenzvereinbarung von Apple für lizenzierte Apps (Standard EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/\n\nBei Widersprüchen gehen diese Nutzungsbedingungen vor.',
+      'Diese Nutzungsbedingungen gelten für die Nutzung der App "EPT - Outperform Yourself" (nachfolgend "EPT" oder "die App"), bereitgestellt von:\n\nMeiko Keanu Gabriel Klingele\n{{ADDRESS}}\nE-Mail: ept.dev@outlook.de\n\nEPT wird von Meiko Keanu Gabriel Klingele und Jonas Brunke gemeinsam entwickelt.\n\nMit der Registrierung und Nutzung der App akzeptierst du diese Nutzungsbedingungen. Ergänzend gilt die Standard Lizenzvereinbarung von Apple für lizenzierte Apps (Standard EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/\n\nBei Widersprüchen gehen diese Nutzungsbedingungen vor.',
     section1_1Title: '1.1 Testphase',
     section1_1Body:
       'EPT ist noch nicht veröffentlicht. Die App wird in einer kostenlosen Testphase nur ausgewählten Personen über Apple TestFlight zur Verfügung gestellt. Für die Testphase gilt zusätzlich:\n\nVorabversion: Die App kann Fehler enthalten. Funktionen, Punkte und Ränge können sich ändern oder wegfallen.\nDaten: Daten können verloren gehen oder zurückgesetzt werden. Sichere wichtige Inhalte wie Fotos zusätzlich selbst. Vor einem geplanten Zurücksetzen informieren wir dich.\nKeine Verfügbarkeitszusage: Es besteht kein Anspruch auf Verfügbarkeit, Fortführung oder eine spätere Veröffentlichung. Wir können die Testphase und deinen Testzugang jederzeit beenden.\nFreischaltungen: In der Testphase kostenlos freigeschaltete Pro Funktionen enden mit der Testphase, ein Anspruch auf dauerhafte Freischaltung besteht nicht.\nFeedback: Feedback, Ideen und Fehlerberichte dürfen wir unentgeltlich und ohne Nennung deines Namens zur Verbesserung der App nutzen.\nVertraulichkeit: Gib deinen Testzugang nicht weiter. Veröffentlichungen über die Testversion (Screenshots, Videos, Beiträge) bitte nur nach Absprache mit uns. Erhältst du dafür eine Gegenleistung, zum Beispiel eine kostenlose Freischaltung, musst du solche Beiträge als Werbung kennzeichnen.\nHaftung: Da die Testversion unentgeltlich überlassen wird, haften wir nur für Vorsatz und grobe Fahrlässigkeit. Unberührt bleibt die Haftung für Schäden aus der Verletzung des Lebens, des Körpers oder der Gesundheit, nach dem Produkthaftungsgesetz und bei arglistig verschwiegenen Mängeln.',
@@ -166,7 +166,7 @@ export default {
     title: 'Impressum',
     section1Title: 'Angaben zum Anbieter',
     section1Body:
-      'Meiko Keanu Gabriel Klingele\n{{ADDRESS}}\n\n{{PHONE}}E-Mail: ept.dev@outlook.de\n\nEPT wird von Meiko Keanu Gabriel Klingele und Jonas Brunke gemeinsam entwickelt.',
+      'Meiko Keanu Gabriel Klingele\n{{ADDRESS}}\n\n{{PHONE}}E-Mail: ept.dev@outlook.de\n\nEPT - Outperform Yourself wird von Meiko Keanu Gabriel Klingele und Jonas Brunke gemeinsam entwickelt.',
     section2Title: 'Verbraucherstreitbeilegung',
     section2Body:
       'Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.',
