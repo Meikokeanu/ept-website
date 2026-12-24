@@ -7,8 +7,8 @@ type DocKey = "privacy" | "terms" | "imprint";
 type Section = { id: string; title: string; body: string; sub: boolean };
 
 // Sections about the TestFlight test phase. The App Store build of the app
-// hides them, set this to false when EPT is live in the App Store.
-const SHOW_TEST_PHASE = true;
+// hides them, and so does the website. Testers still see them in the TestFlight app.
+const SHOW_TEST_PHASE = false;
 const TEST_PHASE_SECTIONS: Record<DocKey, string[]> = {
   privacy: ["8_1"],
   terms: ["1_1"],
