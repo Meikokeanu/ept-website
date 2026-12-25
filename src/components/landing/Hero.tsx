@@ -17,8 +17,8 @@ export default function Hero() {
           </h1>
           <p className="hero__lead">
             Der Trainingstracker fürs Gym, bei dem du nur gegen einen antrittst:
-            dich selbst. Jeder Satz bringt Punkte, jeder Rekord bringt dich im
-            Rang nach oben.
+            dich selbst. Mit 15 Rängen, einem Ghost, der im Workout mitläuft,
+            und deiner eigenen Arena.
           </p>
           <div className="hero__actions">
             <StoreButton />
@@ -31,7 +31,7 @@ export default function Hero() {
         <div className="hero__stage">
           <Phone
             src="/screens/stats-dark.webp"
-            alt="EPT Statistiken mit dem Rang Grinder 3"
+            alt="EPT Statistiken mit dem Rang Grinder 2"
             tone="dark"
             className="hero__phone hero__phone--back"
             eager

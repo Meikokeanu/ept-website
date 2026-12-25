@@ -4,6 +4,7 @@ import Hero from "@/components/landing/Hero";
 import Statement from "@/components/landing/Statement";
 import RankClimb from "@/components/landing/RankClimb";
 import PastYou from "@/components/landing/PastYou";
+import Arena from "@/components/landing/Arena";
 import Tracking from "@/components/landing/Tracking";
 import Progress from "@/components/landing/Progress";
 import Designs from "@/components/landing/Designs";
@@ -20,6 +21,7 @@ export default function Home() {
         <Statement />
         <RankClimb />
         <PastYou />
+        <Arena />
         <Tracking />
         <Progress />
         <Designs />

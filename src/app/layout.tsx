@@ -11,7 +11,7 @@ const archivo = localFont({
 });
 
 const description =
-  "Der Trainingstracker fürs Gym mit Rangsystem. Du trittst nur gegen dich selbst an: Jeder Satz bringt Punkte, jeder Rekord bringt dich im Rang nach oben.";
+  "Der Trainingstracker fürs Gym, bei dem du nur gegen dich selbst antrittst. Mit 15 Rängen, einem Ghost, der im Workout mitläuft, und deiner eigenen Arena.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://ept-performance.de"),

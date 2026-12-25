@@ -1,19 +1,21 @@
 "use client";
 
 import { useEffect, useRef, useState, type RefObject } from "react";
+import { RunnerIcon } from "./GhostRace";
 import { StatusBar } from "./Phone";
 
-type SetRow = { kg: number; reps: number };
+// last: reps of the previous workout, only where today is better.
+type SetRow = { kg: number; reps: number; last?: number };
 
-const EXERCISES: { name: string; muscle: string; image: string; sets: SetRow[] }[] = [
+const EXERCISES: { name: string; muscle: string; setting?: string; image: string; sets: SetRow[] }[] = [
   {
     name: "Butterfly (Maschine)",
     muscle: "Mittlere Brust",
+    setting: "5",
     image: "/screens/ex-butterfly.webp",
     sets: [
-      { kg: 100, reps: 8 },
-      { kg: 100, reps: 6 },
-      { kg: 100, reps: 5 },
+      { kg: 107, reps: 9, last: 8 },
+      { kg: 107, reps: 7, last: 6 },
     ],
   },
   {
@@ -21,9 +23,8 @@ const EXERCISES: { name: string; muscle: string; image: string; sets: SetRow[] }
     muscle: "Bauch",
     image: "/screens/ex-crunch.webp",
     sets: [
-      { kg: 91, reps: 10 },
-      { kg: 91, reps: 8 },
-      { kg: 91, reps: 8 },
+      { kg: 94, reps: 11, last: 10 },
+      { kg: 94, reps: 9 },
     ],
   },
 ];
@@ -67,8 +68,8 @@ function WorkoutScreen() {
   const screenRef = useRef<HTMLDivElement>(null);
   const scale = useFitScale(screenRef);
   const [done, setDone] = useState<boolean[][]>([
-    [false, false, false],
-    [false, false, false],
+    [false, false],
+    [false, false],
   ]);
   const [rest, setRest] = useState<number | null>(null);
   const [restTotal, setRestTotal] = useState(REST);
@@ -110,6 +111,24 @@ function WorkoutScreen() {
 
   const resting = rest !== null;
 
+  // Like the ghost race in the app: one step per exercise you are beating.
+  const lead = EXERCISES.filter(function (ex, e) {
+    return ex.sets.some(function (set, i) {
+      return done[e][i] && set.last !== undefined && set.reps > set.last;
+    });
+  }).length;
+  const started = done.some(function (row) {
+    return row.some(Boolean);
+  });
+  const raceText =
+    lead > 0
+      ? lead === 1
+        ? "Überholt! Du liegst bei 1 Übung vorn"
+        : "Du liegst bei " + lead + " Übungen vorn"
+      : started
+        ? "Gleichauf mit deinem letzten Training"
+        : "Trainiere gegen dein letztes Training";
+
   return (
     <div ref={screenRef} className="phone__screen app">
       <div className="app__canvas" style={{ transform: "scale(" + scale + ")" }}>
@@ -117,10 +136,28 @@ function WorkoutScreen() {
           <p className="app__title">Aktives Workout</p>
           <p className="app__day">Tag 1</p>
           <p className="app__meta">Dauer: {duration(elapsed)}</p>
-          <p className="app__meta">Fertig um 18:03</p>
+          <p className="app__meta">Fertig um 19:00</p>
+          <p className="app__meta app__locker">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+              <circle cx="16" cy="8" r="5" />
+              <path d="M12.3 11.7L3.5 20.5M6 18l2.5 2.5" strokeLinecap="round" />
+            </svg>
+            Spind 27
+          </p>
           <div className="app__actions" aria-hidden="true">
             <span className="app__cancel">Abbrechen</span>
             <span className="app__finish">Workout beenden</span>
+          </div>
+        </div>
+
+        <div className="app__race" aria-hidden="true">
+          <p className={"app__race-text" + (lead > 0 ? " is-ahead" : "")}>{raceText}</p>
+          <div className="app__lane">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/ghosts/pr2.svg" alt="" width={140} height={160} className="app__lane-ghost" loading="lazy" />
+            <span className="app__lane-you" style={{ transform: "translateX(" + lead * 46 + "px)" }}>
+              <RunnerIcon size={20} />
+            </span>
           </div>
         </div>
 
@@ -133,6 +170,17 @@ function WorkoutScreen() {
                   <img src={ex.image} alt="" width={120} height={120} className="app__thumb" loading="lazy" />
                   <div className="app__ex-text">
                     <p className="app__ex-name">{ex.name}</p>
+                    {ex.setting ? (
+                      <p className="app__ex-muscle app__setting">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                          <path d="M3 6h9M17 6h4M3 12h3M11 12h10M3 18h9M17 18h4" />
+                          <circle cx="14.5" cy="6" r="2.2" />
+                          <circle cx="8.5" cy="12" r="2.2" />
+                          <circle cx="14.5" cy="18" r="2.2" />
+                        </svg>
+                        {ex.setting}
+                      </p>
+                    ) : null}
                     <p className="app__ex-muscle">{ex.muscle}</p>
                   </div>
                   <span className="app__dots" aria-hidden="true">
@@ -158,7 +206,7 @@ function WorkoutScreen() {
                     <div key={i} className={"app__row" + (on ? " is-done" : "")}>
                       <span className="app__n">{i + 1}</span>
                       <span className="app__last">
-                        {set.kg} x {set.reps}
+                        {set.kg} x {set.last ?? set.reps}
                       </span>
                       <span className="app__cell">{set.kg}</span>
                       <span className="app__cell">{set.reps}</span>
@@ -237,7 +285,7 @@ function WorkoutScreen() {
           </button>
         </div>
       </div>
-      <StatusBar time="17:12" />
+      <StatusBar time="17:40" />
       <span className="phone__island" aria-hidden="true" />
     </div>
   );
@@ -253,8 +301,8 @@ const FACTS = [
     text: "Mit Ton, Vibration und einer Mitteilung, falls dein Handy in der Tasche ist.",
   },
   {
-    title: "Fertig um 18:03",
-    text: "EPT rechnet mit und sagt dir, wann du durch bist. Praktisch, wenn danach noch was ansteht.",
+    title: "Fertig um 19:00",
+    text: "EPT rechnet mit und sagt dir, wann du durch bist. Auch deine Spindnummer und deine Geräteeinstellung merkt sich die App.",
   },
 ];
 
@@ -287,7 +335,7 @@ export default function Tracking() {
           <div className="phone phone--light tracking__phone">
             <WorkoutScreen />
           </div>
-          <p className="tracking__try">Probier es aus und hak einen Satz ab.</p>
+          <p className="tracking__try">Hak einen Satz ab und zieh an deinem Ghost vorbei.</p>
         </div>
       </div>
     </section>

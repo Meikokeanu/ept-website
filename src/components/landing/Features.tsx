@@ -22,8 +22,8 @@ function Icon({ children }: { children: ReactNode }) {
 
 const ITEMS = [
   {
-    title: "Über 100 Übungen",
-    text: "Viele mit eigener Abbildung. Fehlt dir eine, legst du sie selbst an.",
+    title: "Über 160 Übungen",
+    text: "An der Maschine, mit Hanteln, Kettlebell oder nur deinem Körper. Fehlt dir eine, legst du sie selbst an.",
     icon: (
       <Icon>
         <path d="M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5M6.5 12h11" />
@@ -32,7 +32,7 @@ const ITEMS = [
   },
   {
     title: "Trainingspläne",
-    text: "Bau dir deinen eigenen Plan, genau so, wie du trainierst. Oder starte mit einem fertigen wie Push Pull Legs oder Upper Lower und pass ihn an.",
+    text: "Bau dir deinen eigenen Plan oder starte mit einem fertigen wie Push Pull Legs. Per Link teilst du ihn mit deinem Gym Partner.",
     icon: (
       <Icon>
         <rect x="4" y="5" width="16" height="15" rx="3" />
@@ -52,7 +52,7 @@ const ITEMS = [
   },
   {
     title: "Energielevel",
-    text: "Eine kurze Frage vor dem Training. Im Kalender siehst du, wie du dich im Schnitt gefühlt hast.",
+    text: "Vor dem Training kurz einordnen, wie fit du bist, von 1 bis 10. Im Kalender siehst du deinen Schnitt.",
     icon: (
       <Icon>
         <path d="M13 2.5L5 13.5h6l-1 8 8-11h-6l1-8z" />
@@ -70,8 +70,8 @@ const ITEMS = [
     ),
   },
   {
-    title: "Rekorde und Verlauf",
-    text: "Jede Einheit und jeder PR, jederzeit wieder zu finden.",
+    title: "Rekorde und Medaillen",
+    text: "Jeder PR mit deinem Fortschritt seit dem Start. Und wenn du knapp darunter bleibst, gibt es Silber oder Bronze.",
     icon: (
       <Icon>
         <path d="M7 4h10v4a5 5 0 0 1-10 0V4zM7 6H4.5a2.5 2.5 0 0 0 2.6 3.4M17 6h2.5a2.5 2.5 0 0 1-2.6 3.4M12 13v4M8.5 20.5h7" />
@@ -79,12 +79,31 @@ const ITEMS = [
     ),
   },
   {
-    title: "Hell und dunkel",
-    text: "Light oder Dark Mode, ganz wie du trainierst.",
+    title: "Bestform",
+    text: "Deine besten Sätze der letzten vier Wochen im Vergleich zu deinen Rekorden. So siehst du, wie nah du dran bist.",
     icon: (
       <Icon>
-        <circle cx="12" cy="12" r="8" />
-        <path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" />
+        <path d="M4 16a8 8 0 1 1 16 0M12 16l4-5M4 19.5h16" />
+      </Icon>
+    ),
+  },
+  {
+    title: "Klimmzüge zählen richtig",
+    text: "Mit deinem Körpergewicht, mit Zusatzgewicht oder unterstützt. EPT rechnet jede Variante sauber mit.",
+    icon: (
+      <Icon>
+        <path d="M3 4h18M8 4v5l4 3 4-3V4M12 12v5M9.5 21l2.5-4 2.5 4" />
+        <circle cx="12" cy="7" r="1.6" />
+      </Icon>
+    ),
+  },
+  {
+    title: "kg oder lbs",
+    text: "Stell um, was an deinen Geräten steht. Deine Werte rechnet EPT für dich um.",
+    icon: (
+      <Icon>
+        <path d="M6.5 9h11l2.5 11H4L6.5 9z" />
+        <circle cx="12" cy="6" r="2.6" />
       </Icon>
     ),
   },

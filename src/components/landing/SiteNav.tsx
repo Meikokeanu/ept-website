@@ -6,8 +6,9 @@ import { Wordmark } from "./Brand";
 
 const LINKS = [
   { href: "/#raenge", label: "Ränge" },
-  { href: "/#past-you", label: "Past You" },
-  { href: "/#tracking", label: "Tracking" },
+  { href: "/#ghost", label: "Ghost" },
+  { href: "/#arena", label: "Arena" },
+  { href: "/#tracking", label: "Workout" },
   { href: "/#designs", label: "Designs" },
 ];
 

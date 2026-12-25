@@ -1,13 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { GhostIcon } from "./Brand";
+import GhostRace from "./GhostRace";
 import { useInView, useReducedMotion } from "./hooks";
 
 const ROWS = [
-  { name: "Seitheben am Kabel", from: "9 × 9", to: "14 × 7 pro Seite", pct: 48 },
-  { name: "Wadenheben sitzend", from: "100 × 10", to: "113 × 10", pct: 13 },
-  { name: "Beinbeuger sitzend", from: "59 × 6", to: "59 × 8", pct: 6 },
+  { name: "Seitheben am Kabel", from: "9 × 9", to: "14 × 8 pro Seite", pct: 52 },
+  { name: "T-Bar Rudern", from: "35 × 6", to: "48 × 6", pct: 37 },
+  { name: "Bankdrücken", from: "70 × 6", to: "80 × 7", pct: 17 },
 ];
 
 function useCountUp(target: number, run: boolean, duration = 1400): number {
@@ -96,33 +96,7 @@ export default function PastYou() {
           </ul>
         </div>
 
-        <div className="ghost">
-          <div className="ghost__row" aria-hidden="true">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/screens/ex-butterfly.webp"
-              alt=""
-              width={120}
-              height={120}
-              className="ghost__thumb"
-              loading="lazy"
-            />
-            <div className="ghost__ex">
-              <p className="ghost__ex-name">Butterfly (Maschine)</p>
-              <p className="ghost__ex-muscle">Mittlere Brust</p>
-            </div>
-            <span className="ghost__pill">
-              <GhostIcon size={16} />
-              +8 %
-            </span>
-          </div>
-          <h3 className="ghost__title">Ghost Mode</h3>
-          <p className="ghost__text">
-            Mitten im Training trittst du live gegen deine letzte Einheit an.
-            Liegst du vorne, zeigt dir der Ghost um wie viel. Liegst du hinten,
-            sagt er nichts. Du sollst trainieren, nicht dich schlecht fühlen.
-          </p>
-        </div>
+        <GhostRace />
       </div>
     </section>
   );

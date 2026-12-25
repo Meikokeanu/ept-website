@@ -117,12 +117,12 @@ export default function Progress() {
           <article className="tile tile--phone">
             <h3 className="tile__title">Statistiken</h3>
             <p className="tile__text">
-              Trainings, Volumen und Zeit pro Woche, pro Monat und pro
-              Muskelgruppe.
+              Trainings, Volumen und Rekorde pro Woche, Monat und Muskelgruppe.
+              Und deinen Monat teilst du als Karte.
             </p>
             <Phone
-              src="/screens/progress-light.webp"
-              alt="EPT Statistiken mit Wochenvergleich, Volumen und Trainingszeit"
+              src="/screens/month-light.webp"
+              alt="EPT Monatsansicht mit 9 Trainings, 12 Rekorden und 9 Prozent mehr Volumen"
               className="tile__phone"
             />
           </article>
