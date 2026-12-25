@@ -88,32 +88,12 @@ const ITEMS = [
     ),
   },
   {
-    title: "Klimmzüge zählen richtig",
-    text: "Mit deinem Körpergewicht, mit Zusatzgewicht oder unterstützt. EPT rechnet jede Variante sauber mit.",
-    icon: (
-      <Icon>
-        <path d="M3 4h18M8 4v5l4 3 4-3V4M12 12v5M9.5 21l2.5-4 2.5 4" />
-        <circle cx="12" cy="7" r="1.6" />
-      </Icon>
-    ),
-  },
-  {
     title: "kg oder lbs",
     text: "Stell um, was an deinen Geräten steht. Deine Werte rechnet EPT für dich um.",
     icon: (
       <Icon>
         <path d="M6.5 9h11l2.5 11H4L6.5 9z" />
         <circle cx="12" cy="6" r="2.6" />
-      </Icon>
-    ),
-  },
-  {
-    title: "Deine Daten gehören dir",
-    text: "Unsere Datenbank läuft in Frankfurt. Deine Daten werden nie verkauft und nie für Werbung genutzt.",
-    icon: (
-      <Icon>
-        <path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z" />
-        <path d="M9 12l2 2 4-4" />
       </Icon>
     ),
   },

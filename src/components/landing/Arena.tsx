@@ -10,18 +10,31 @@ const WINS = DUEL_ROWS.filter(function (row) {
 const LOSSES = DUEL_ROWS.length - WINS;
 const DONE = DUEL_ROWS.length + 1;
 
+const MONTHS = [
+  "Januar", "Februar", "März", "April", "Mai", "Juni",
+  "Juli", "August", "September", "Oktober", "November", "Dezember",
+];
+
 function kg(value: number): string {
   return value.toLocaleString("de-DE") + " kg";
 }
 
 // step 0: before the duel. 1..n: that many exercises are revealed. n + 1: won.
-function Duel({ step, onStart, onReset }: { step: number; onStart: () => void; onReset: () => void }) {
+type DuelProps = {
+  step: number;
+  now: string;
+  then: string;
+  onStart: () => void;
+  onReset: () => void;
+};
+
+function Duel({ step, now, then, onStart, onReset }: DuelProps) {
   const won = step >= DONE;
   return (
     <div className="duel">
       <div className="duel__head">
         <p className="duel__title">Monatsduell</p>
-        <p className="duel__vs">Dezember gegen November</p>
+        <p className="duel__vs">{now} gegen {then}</p>
       </div>
       <ul className="duel__rows">
         {DUEL_ROWS.map(function (row, i) {
@@ -59,11 +72,18 @@ function Duel({ step, onStart, onReset }: { step: number; onStart: () => void; o
 export default function Arena() {
   const [active, setActive] = useState(1);
   const [step, setStep] = useState(0);
+  const [month, setMonth] = useState(11);
   const ref = useRef<HTMLElement>(null);
   const near = useInView(ref, 0.05);
   const reduced = useReducedMotion();
   const arena = ARENAS[active];
   const won = step >= DONE;
+  const thenName = MONTHS[(month + 11) % 12];
+
+  // The page is prerendered, so the visitor's month is set in the browser.
+  useEffect(function () {
+    setMonth(new Date().getMonth());
+  }, []);
 
   useEffect(
     function () {
@@ -92,12 +112,12 @@ export default function Arena() {
       <div className="wrap arena__grid">
         <div className="arena__copy">
           <h2 id="arena-title" className="h2">
-            Einer von euch steht auf dem Podest.
+            Du gegen dich selbst.
           </h2>
           <p className="lead">
-            In deiner Arena wartet dein stärkstes früheres Ich. Fordere es jeden
-            Monat heraus: Übung gegen Übung, Bestwert gegen Bestwert. Gewinnst
-            du, gehört das Podest dir.
+            In deiner Arena steht dein stärkstes früheres Ich auf dem Podest.
+            Jeden Monat kannst du es herausfordern, Übung für Übung. Sind deine
+            Bestwerte besser, gehört der Platz dir.
           </p>
         </div>
 
@@ -150,7 +170,7 @@ export default function Arena() {
               className="stage__you"
             />
             <p className="stage__tag">
-              <strong>{won ? "Du bist Champion" : "Dein Ich vom November"}</strong>
+              <strong>{won ? "Du bist Champion" : "Dein Ich vom " + thenName}</strong>
               <span>auf dem Podest</span>
             </p>
           </div>
@@ -179,6 +199,8 @@ export default function Arena() {
         <div className="arena__side">
           <Duel
             step={step}
+            now={MONTHS[month]}
+            then={thenName}
             onStart={function () {
               setStep(1);
             }}
