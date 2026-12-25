@@ -105,5 +105,5 @@ export const SEASON_LOOKS: Look[] = [
 export const CARDS = [
   { id: "pump", name: "Pump" },
   { id: "chestday", name: "Chest Day" },
-  { id: "pastyou", name: "Past You" },
+  { id: "winterarc", name: "Winter Arc" },
 ];
