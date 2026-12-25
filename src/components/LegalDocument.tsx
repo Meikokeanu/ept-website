@@ -1,6 +1,8 @@
-import legal from "@/content/legal.de";
-import websitePrivacy from "@/content/website-privacy.de";
-import { fillContact } from "@/content/contact";
+import legalDe from "@/content/legal.de";
+import legalEn from "@/content/legal.en";
+import websitePrivacyDe from "@/content/website-privacy.de";
+import websitePrivacyEn from "@/content/website-privacy.en";
+import { fillContact, type LegalLang } from "@/content/contact";
 
 type DocKey = "privacy" | "terms" | "imprint";
 
@@ -28,8 +30,8 @@ function withLinks(line: string) {
   });
 }
 
-// Same texts and order as the app (i18n/legal.de.ts in the app repo, copied 1:1).
-function sectionsOf(doc: Record<string, string>): Section[] {
+// Same texts and order as the app (i18n/legal.de.ts and legal.en.ts in the app repo, copied 1:1).
+function sectionsOf(doc: Record<string, string>, lang: LegalLang): Section[] {
   const out: Section[] = [];
   Object.keys(doc).forEach(function (key) {
     const match = key.match(/^section(.+)Title$/);
@@ -38,7 +40,7 @@ function sectionsOf(doc: Record<string, string>): Section[] {
     out.push({
       id: id,
       title: doc[key],
-      body: fillContact(doc["section" + id + "Body"] || ""),
+      body: fillContact(doc["section" + id + "Body"] || "", lang),
       sub: id.indexOf("_") !== -1,
     });
   });
@@ -69,10 +71,10 @@ function Body({ text }: { text: string }) {
   );
 }
 
-export default function LegalDocument({ doc }: { doc: DocKey }) {
-  const data = legal[doc] as Record<string, string>;
-  let sections = sectionsOf(data);
-  if (doc === "privacy") sections = sections.concat(sectionsOf(websitePrivacy));
+export default function LegalDocument({ doc, lang = "de" }: { doc: DocKey; lang?: LegalLang }) {
+  const data = (lang === "en" ? legalEn : legalDe)[doc] as Record<string, string>;
+  let sections = sectionsOf(data, lang);
+  if (doc === "privacy") sections = sections.concat(sectionsOf(lang === "en" ? websitePrivacyEn : websitePrivacyDe, lang));
   if (!SHOW_TEST_PHASE) {
     sections = sections.filter(function (section) {
       return TEST_PHASE_SECTIONS[doc].indexOf(section.id) === -1;

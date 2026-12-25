@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <LegalPage title="Nutzungsbedingungen">
+    <LegalPage title="Nutzungsbedingungen" otherHref="/en/terms">
       <LegalDocument doc="terms" />
     </LegalPage>
   );
